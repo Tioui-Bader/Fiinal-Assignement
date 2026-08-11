@@ -16,6 +16,7 @@ from sklearn.metrics import (
     ConfusionMatrixDisplay,
     classification_report,
 )
+from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
@@ -298,6 +299,25 @@ def main():
         stratify=y,
     )
 
+    # Print train/test distributions and warn when minority class is very small
+    print("\nTrain/Test distribution:")
+    print("y_train:")
+    print(y_train.value_counts().sort_index())
+    print("y_test:")
+    print(y_test.value_counts().sort_index())
+
+    # Warn when any class in test set has very few examples
+    small_counts = y_test.value_counts()
+    for cls, cnt in small_counts.items():
+        if cnt <= 1:
+            print(
+                f"WARNING: class {cls} has only {cnt} sample(s) in the test set — metrics will be unstable."
+            )
+        elif cnt <= 5:
+            print(
+                f"NOTICE: class {cls} has only {cnt} samples in the test set — interpret metrics with caution."
+            )
+
     # --------------------------------------------------------
     # Four models
     # --------------------------------------------------------
@@ -378,6 +398,22 @@ def main():
             zero_division=0,
         )
 
+        # Balanced accuracy (handles imbalanced datasets better)
+        balanced_acc = balanced_accuracy_score(y_test, predictions)
+
+        # ROC-AUC when possible and when both classes present in y_test
+        roc_auc = None
+        try:
+            if y_test.nunique() == 2:
+                if hasattr(pipeline, "predict_proba"):
+                    y_score = pipeline.predict_proba(X_test)[:, 1]
+                    roc_auc = roc_auc_score(y_test, y_score)
+                elif hasattr(pipeline, "decision_function"):
+                    y_score = pipeline.decision_function(X_test)
+                    roc_auc = roc_auc_score(y_test, y_score)
+        except Exception:
+            roc_auc = None
+
         cm = save_confusion_matrix(
             y_test,
             predictions,
@@ -392,9 +428,11 @@ def main():
             {
                 "model": model_name,
                 "accuracy": accuracy,
+                "balanced_accuracy": balanced_acc,
                 "precision": precision,
                 "recall": recall,
                 "f1_score": f1,
+                "roc_auc": roc_auc,
                 "true_negative": int(cm[0, 0]),
                 "false_positive": int(cm[0, 1]),
                 "false_negative": int(cm[1, 0]),

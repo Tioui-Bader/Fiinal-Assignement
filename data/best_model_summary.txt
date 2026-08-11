@@ -1,0 +1,76 @@
+
+============================================================
+SPACEX FALCON 9 PREDICTIVE ANALYSIS
+============================================================
+
+Target:
+landing_success
+
+Features:
+flight_number, payload_mass, payload_count, year, month, launch_site, orbit
+
+Observations:
+262
+
+Training observations:
+209
+
+Testing observations:
+53
+
+
+============================================================
+MODEL COMPARISON
+============================================================
+
+              model  accuracy  balanced_accuracy  precision  recall  f1_score  roc_auc  true_negative  false_positive  false_negative  true_positive
+Logistic Regression  0.981132                0.5   0.981132     1.0  0.990476 0.980769              0               1               0             52
+      Decision Tree  0.981132                0.5   0.981132     1.0  0.990476 0.500000              0               1               0             52
+                KNN  0.981132                0.5   0.981132     1.0  0.990476 0.961538              0               1               0             52
+                SVM  0.981132                0.5   0.981132     1.0  0.990476 0.826923              0               1               0             52
+
+
+============================================================
+BEST MODEL
+============================================================
+
+Model:
+Logistic Regression
+
+Accuracy:
+0.9811
+
+Precision:
+0.9811
+
+Recall:
+1.0000
+
+F1-score:
+0.9905
+
+
+============================================================
+BEST MODEL CONFUSION MATRIX
+============================================================
+
+                 Predicted
+                 0       1
+
+Actual 0         0       1
+
+Actual 1         0       52
+
+
+0 = Unsuccessful landing
+1 = Successful landing
+
+
+============================================================
+FILES
+============================================================
+
+model_comparison.csv
+best_model_summary.txt
+best_model.joblib
+best_model_confusion_matrix.png
