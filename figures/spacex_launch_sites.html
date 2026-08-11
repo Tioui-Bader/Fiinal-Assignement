@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b71bd332fcd9e1b16112016d098541a2 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_b71bd332fcd9e1b16112016d098541a2" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b71bd332fcd9e1b16112016d098541a2 = L.map(
+                "map_b71bd332fcd9e1b16112016d098541a2",
+                {
+                    center: [30.0, -100.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_82a3b88e1c64e967b37881ff906d16a9 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_82a3b88e1c64e967b37881ff906d16a9.addTo(map_b71bd332fcd9e1b16112016d098541a2);
+        
+    
+            var marker_66c8bdbd3c56a766213711f4ed109a3a = L.marker(
+                [28.5623, -80.5774],
+                {
+}
+            ).addTo(map_b71bd332fcd9e1b16112016d098541a2);
+        
+    
+        var popup_c1afaee42a1749ea7585113fb1d92ca3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b54c61681196ba3fd67117311393d28a = $(`<div id="html_b54c61681196ba3fd67117311393d28a" style="width: 100.0%; height: 100.0%;">Cape Canaveral</div>`)[0];
+                popup_c1afaee42a1749ea7585113fb1d92ca3.setContent(html_b54c61681196ba3fd67117311393d28a);
+            
+        
+
+        marker_66c8bdbd3c56a766213711f4ed109a3a.bindPopup(popup_c1afaee42a1749ea7585113fb1d92ca3)
+        ;
+
+        
+    
+    
+            marker_66c8bdbd3c56a766213711f4ed109a3a.bindTooltip(
+                `<div>
+                     Cape Canaveral
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_220d311b73e56fe761b8b628107af9cf = L.marker(
+                [28.6084, -80.6043],
+                {
+}
+            ).addTo(map_b71bd332fcd9e1b16112016d098541a2);
+        
+    
+        var popup_9e4e95bf8ae6474ade88b3ea64964953 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81a051c0626416819e232aec2e760020 = $(`<div id="html_81a051c0626416819e232aec2e760020" style="width: 100.0%; height: 100.0%;">Kennedy Space Center</div>`)[0];
+                popup_9e4e95bf8ae6474ade88b3ea64964953.setContent(html_81a051c0626416819e232aec2e760020);
+            
+        
+
+        marker_220d311b73e56fe761b8b628107af9cf.bindPopup(popup_9e4e95bf8ae6474ade88b3ea64964953)
+        ;
+
+        
+    
+    
+            marker_220d311b73e56fe761b8b628107af9cf.bindTooltip(
+                `<div>
+                     Kennedy Space Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_57efb51da8159e9e139bd6515ec2d84f = L.marker(
+                [34.6321, -120.6108],
+                {
+}
+            ).addTo(map_b71bd332fcd9e1b16112016d098541a2);
+        
+    
+        var popup_33cb9e2d69ebbfc989af97d54d150973 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6fb2b73349c209136e568c2cc1461aa = $(`<div id="html_f6fb2b73349c209136e568c2cc1461aa" style="width: 100.0%; height: 100.0%;">Vandenberg</div>`)[0];
+                popup_33cb9e2d69ebbfc989af97d54d150973.setContent(html_f6fb2b73349c209136e568c2cc1461aa);
+            
+        
+
+        marker_57efb51da8159e9e139bd6515ec2d84f.bindPopup(popup_33cb9e2d69ebbfc989af97d54d150973)
+        ;
+
+        
+    
+    
+            marker_57efb51da8159e9e139bd6515ec2d84f.bindTooltip(
+                `<div>
+                     Vandenberg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f1dfe1679d461287fe2cb3e0a4bece4d = L.marker(
+                [25.9972, -97.1561],
+                {
+}
+            ).addTo(map_b71bd332fcd9e1b16112016d098541a2);
+        
+    
+        var popup_708035c22f19569454b0d342bfee1869 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c96dc11850014c16929dc65f9150e236 = $(`<div id="html_c96dc11850014c16929dc65f9150e236" style="width: 100.0%; height: 100.0%;">Starbase</div>`)[0];
+                popup_708035c22f19569454b0d342bfee1869.setContent(html_c96dc11850014c16929dc65f9150e236);
+            
+        
+
+        marker_f1dfe1679d461287fe2cb3e0a4bece4d.bindPopup(popup_708035c22f19569454b0d342bfee1869)
+        ;
+
+        
+    
+    
+            marker_f1dfe1679d461287fe2cb3e0a4bece4d.bindTooltip(
+                `<div>
+                     Starbase
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
